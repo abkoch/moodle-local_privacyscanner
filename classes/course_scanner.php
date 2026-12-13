@@ -473,6 +473,14 @@ class course_scanner {
                 [$level, $cat] = [status::CRIT, 'captcha'];
             }
         }
+        // Social networks: a link is harmless, but content loaded from them (images, frames, scripts) reaches the network;
+        // the Meta pixel (facebook.com/tr) is tracking.
+        if ($cat === 'sociallink' && $kind !== 'link') {
+            [$level, $cat] = [status::CRIT, 'social'];
+        }
+        if (preg_match('/(^|\.)facebook\.com$/', $host) && preg_match('~^/tr/?$~', $path)) {
+            [$level, $cat] = [status::CRIT, 'tracking'];
+        }
         if ($kind === 'link' && isset($this->mediafilter[$courseid])) {
             foreach ($this->autoembed as $d) {
                 if ($host === $d || substr($host, -strlen($d) - 1) === '.' . $d) {

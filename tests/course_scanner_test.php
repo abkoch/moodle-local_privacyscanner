@@ -210,4 +210,28 @@ final class course_scanner_test extends \advanced_testcase {
             ['scanid' => $scanid, 'courseid' => $course->id]
         ));
     }
+
+    /**
+     * Content loaded from social networks reaches them; the Meta pixel is tracking; a plain link stays harmless.
+     */
+    public function test_social_networks(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $gen = $this->getDataGenerator();
+        $course = $gen->create_course(['summary' => '<p><a href="https://www.facebook.com/college">Follow us</a></p>']);
+        $gen->create_module('page', ['course' => $course->id,
+            'content' => '<img src="https://www.facebook.com/tr?id=1&ev=PageView" width="1" height="1" alt="">' .
+                '<img src="https://www.instagram.com/p/abc/media" alt="Post">']);
+        $scanid = (new course_scanner())->run(null, 2);
+        $rec = $DB->get_record('local_privacyscanner_cresult', ['scanid' => $scanid, 'courseid' => $course->id]);
+        $cats = [];
+        foreach (json_decode($rec->details, true)['findings'] as $f) {
+            $cats[$f['c'] . '|' . ($f['p']['domain'] ?? '')][] = [$f['p']['cat'] ?? '', (int)$f['s']];
+        }
+        $this->assertContains(['sociallink', status::OK], $cats['ref_link|facebook.com']);
+        $this->assertContains(['tracking', status::CRIT], $cats['ref_resource|facebook.com']);
+        // Weighted like other social network content: recipient × usage (an image is orange, a script red).
+        $this->assertSame('social', $cats['ref_resource|instagram.com'][0][0]);
+        $this->assertSame(status::WARN, $cats['ref_resource|instagram.com'][0][1]);
+    }
 }

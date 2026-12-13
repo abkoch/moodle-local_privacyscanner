@@ -1,116 +1,136 @@
-# local_privacyscanner – Datenschutz-Scanner für Moodle
+# Privacy Scanner for Moodle (local_privacyscanner)
 
-Version 0.9 · Autor: Andreas Koch (info@andreas-koch.de) · Lizenz: GNU GPL v3 oder später
+Version 0.9 (beta) · Moodle 4.5 – 5.3 · GNU GPL v3 or later
+Author: Andreas Koch (info@andreas-koch.de)
 
-Prüft alle Moodle-Komponenten (Kern-Subsysteme, Standard-Plugins und insbesondere Zusatzplugins) sowie – in der
-PRO-Version – alle Kurse auf Datenschutz-Konformität und externe Datenflüsse und zeigt einen Gesamt-Datenschutzstatus
-der Plattform. Kompatibel mit Moodle 4.5 bis 5.3. Beta-Version; Testumfang siehe Abschnitt „Tests“.
-Mehrsprachig; Sprachpakete Deutsch und Englisch sind enthalten.
+Privacy Scanner shows which parts of a Moodle site make browsers or the server send data to third parties, and how
+many people that affects. It checks every installed component (core subsystems, standard plugins and, above all,
+additional plugins), the website configuration, roles and access, and – with a PRO licence – every course. The result
+is a privacy status per component and course and an overall privacy score for the whole platform.
+
+> **Important:** the results are determined automatically and heuristically. They can be wrong or incomplete (false
+> positives and false negatives). They are not a legal assessment and no legal advice, but serve as guidance for
+> competent people such as the data protection officer. This note is shown on every scan page.
+
+## What it checks
+
+* **Code of every component** – external addresses in PHP, JavaScript, templates, CSS and configuration, rated by
+  *who* receives data (tracking/analytics, AI services, advertising, social networks, video platforms, CDNs, …) and
+  *how* the address is used (script loaded in the browser, embedded content, server-side request, plain link, …).
+* **Privacy API** – whether the component declares the personal data it stores and implements export and deletion.
+* **Website configuration** – additional HTML, custom CSS, front page, custom menu items and similar settings.
+  Only the addresses found are shown, never the values themselves.
+* **Roles and access** – risky capabilities of the guest, authenticated user and front page roles, guest account
+  roles, open self-registration, public profiles, unrestricted web service tokens.
+* **Reach** – whether a component is actually in effect (enabled, configured, used) and how many people met it in the
+  reference period (default 12 months). Installed but unused components only count as "potential".
+* **Courses (PRO)** – embedded media, scripts, tracking pixels, forms, external tools (LTI) including transfer of name
+  and e-mail, BigBlueButton, external SCORM packages, guest access, self-enrolment without key, role overrides and
+  visibility – each with the number of people who used the course and links to the exact location.
+* **Deep scan (PRO)** – an optional, more thorough scan of a single component: all files including third-party
+  libraries and built JavaScript, decoding of hidden (encoded or split) addresses, configured target servers and a
+  role simulation of the component's page output for a guest, a user, a student, a teacher and a manager. The deep
+  scan runs inside a database transaction that is always rolled back; e-mails and Moodle's HTTP client are blocked,
+  and the row counts of central tables are compared before and after. Remaining risks are explained on the page and
+  must be accepted before each run; use it preferably on a test site.
+
+## Results and score
+
+Every finding gets a risk weight between 0 and 1 (recipient weight × usage weight). A component's or course's score
+lies in the range of its traffic light colour (red 0–49, orange 50–89, green 90–100). The platform score is the
+**expected protection of one person**: for every person, the weakest component or course they met in the reference
+period counts – independent of the number of plugins or courses. The FAQ tab inside the plugin explains the model
+with tables and worked examples generated from the actual rating rules.
+
+Findings and whole entries can be rated "unproblematic" manually, and comments can be added. Manual ratings stay valid
+for future scans and appear in all exports. Domains can be listed as allowed, moderate or critical in the settings.
+
+## Free and PRO
+
+| Feature                                                     | Free | PRO |
+|-------------------------------------------------------------|:----:|:---:|
+| System-wide scan of all components, configuration, roles    |  ✓   |  ✓  |
+| Platform status, score, reach, detailed component reports   |  ✓   |  ✓  |
+| Manual ratings and comments                                 |  ✓   |  ✓  |
+| Exports (PDF, DOCX, ODT, DOC, HTML, MD, CSV, XLSX, ODS, JSON) |  ✓   |  ✓  |
+| Command line and web service                                |  ✓   |  ✓  |
+| Course-wide scan of all courses, course reports and exports |      |  ✓  |
+| Deep scan of single components                              |      |  ✓  |
+
+The PRO licence key (`PSCAN1.…`) is entered under *Site administration → Plugins → Local plugins → Privacy Scanner:
+settings*. It is digitally signed (Ed25519) and **verified locally only**; the plugin never contacts the vendor or any
+other server. A key is bound to one or more host names (wildcards such as `*.example.org` are possible) or to the
+platform's anonymous binding value, and can have an expiry date.
+
+## Requirements
+
+* Moodle 4.5 to 5.3 (`$plugin->requires = 2024100700`)
+* PHP as required by the Moodle version (tested with PHP 8.3)
+* PostgreSQL or MariaDB/MySQL (see *Testing*)
+* Capability `local/privacyscanner:manage` (not given to any role by default; site administrators have it)
 
 ## Installation
 
-* ZIP über *Website-Administration → Plugins → Plugin installieren* hochladen, oder
-* den Ordner `privacyscanner` nach `local/privacyscanner` kopieren (ab Moodle 5.1: `public/local/privacyscanner`) und die Aktualisierung ausführen.
+1. *Site administration → Plugins → Install plugins*, upload the ZIP file, or copy the folder `privacyscanner` to
+   `local/privacyscanner` (Moodle 5.1 and later: `public/local/privacyscanner`).
+2. Visit *Site administration → Notifications* to complete the installation.
+3. Open *Site administration → Plugins → Local plugins → Privacy Scanner*. Confirm the usage note once and click
+   **Scan**. A system-wide scan usually takes a few seconds.
+4. Optional: enter a PRO licence key in the settings to enable the course-wide scan and the deep scan.
 
-Aufruf: *Website-Administration → Nutzer/innen → Datenschutz und Richtlinien → Datenschutz-Scanner*.
-Einstellungen und Lizenzschlüssel: *Website-Administration → Plugins → Lokale Plugins → Datenschutz-Scanner: Einstellungen*.
-Berechtigung: `local/privacyscanner:manage` (standardmäßig nur Administrator/innen).
+The scheduled tasks for regular scans are disabled by default and can be enabled under *Site administration → Server
+→ Tasks → Scheduled tasks*.
 
-## Funktionen
-
-Auf allen Scan-Seiten steht ein dauerhafter Hinweis, dass die Ergebnisse automatisiert ermittelt werden, fehlerhaft
-sein können, keine juristische Einschätzung darstellen und nur als Orientierungshilfe dienen.
-
-* **Systemweiter Scan** (kostenlos): Scan-Button, Gesamtstatus (Ampel + Score), sortier-, filter- und gruppierbare
-  Komponententabelle mit optionalen Spalten, ausführlicher Scanbericht je Komponente.
-* **Kursweiter Scan** (PRO): untersucht alle Kurse auf externe Datenflüsse (Einbettungen, Skripte, Tracking-Pixel,
-  Medien, Formulare, LTI inkl. Übermittlung von Name/E-Mail, BigBlueButton, externe SCORM-Pakete, kostenpflichtige
-  Einschreibungen, auffällige Zusatzplugins) und den Zugriff (Gastzugang, Selbsteinschreibung ohne Schlüssel,
-  riskante Rechteänderungen, Rollen des Gastkontos, Sichtbarkeit) – jeweils mit den Personen, die den Kurs im
-  Bezugszeitraum genutzt haben, und verlinkten Fundstellen.
-* **Rollen und Zugriff**: prüft Gast-, Nutzer- und Startseitenrolle auf riskante Rechte über die Moodle-Standards
-  hinaus, privilegierte Rollen des Gastkontos, Rechteänderungen in Kursbereichen, öffentliche Profile, automatischen
-  Gastzugang, Selbstregistrierung und Webservice-Tokens ohne Beschränkung.
-* **Manuelle Einstufung und Kommentare**: Per Schieberegler „Unbedenklich“ lässt sich ein ganzer Eintrag (in der
-  Liste oder im Bericht) oder ein einzelner Befund (im Bericht) als unbedenklich einstufen; er zählt dann nicht mehr
-  in Gesamtstatus und Score. Zu jedem Eintrag und Befund kann ein Kommentar hinterlegt werden; vorhandene Kommentare
-  werden in den Listen dezent mit einem Sprechblasen-Symbol angezeigt. Einstufungen und Kommentare gelten auch für
-  künftige Scans und erscheinen in allen Exporten.
-* **Scanergebnisse & Export**: Verlauf beider Scan-Arten, Export als PDF, DOCX, ODT, DOC, HTML, Markdown, CSV, XLSX,
-  ODS oder JSON (Kompakt, Ausführlich, Befunde & Handlungsbedarf, Management-Zusammenfassung). Vollständige
-  Berichte werden im Hintergrund erstellt (Ad-hoc-Aufgabe, bei PHP-FPM sofort nach der Antwort) und 7 Tage zum
-  Download bereitgehalten – keine Zeitüberschreitungen („504 Gateway Time-out“) auf großen Plattformen.
-* **Risikogewicht und Score**: Jeder Befund erhält ein Risikogewicht zwischen 0 und 1 (bei externen Adressen
-  Empfängerfaktor × Nutzungsfaktor; Dokumentationslücken der Privacy API höchstens orange). Der Score eines Eintrags
-  liegt im Bereich seiner Ampelfarbe. Der Score der Plattform und der Kurse ist der **erwartete Schutz einer Person**:
-  Für jede Person zählt die schwächste Komponente bzw. der schwächste Kurs, dem sie im Bezugszeitraum (Standard 12
-  Monate) begegnet – unabhängig von der Zahl der Plugins und Kurse. Berechnung, Reichweite und Beispiele erklärt der
-  Tab „FAQ“.
-* **Erlaubte Domains**: Datenflüsse zu Domains, die in den Einstellungen als erlaubt eingetragen sind, gelten als sicher.
-* **Hinweis zur Nutzung**: Vor der ersten Nutzung bestätigt jede Person, dass der Scanner nur ein Hilfsmittel ist und
-  keine fachkundige Einschätzung ersetzt.
-
-CLI: `php local/privacyscanner/cli/scan.php --kind=system|course|all`; geplante Aufgaben sind standardmäßig deaktiviert.
-
-## PRO-Lizenz
-
-Die PRO-Funktion wird mit einem Lizenzschlüssel freigeschaltet (`PSCAN1.…`). Der Schlüssel ist digital signiert
-(Ed25519) und wird ausschließlich lokal geprüft – es werden keine Daten an den Anbieter oder Dritte übertragen.
-Er ist an eine oder mehrere Domains (auch `*.example.org`) gebunden und optional befristet.
-
-## Codequalität
-
-Der Code entspricht den Moodle Coding Guidelines; `local_codechecker` meldet weder Fehler noch Warnungen (auch nicht
-mit dem strengeren Standard `moodle-extra`).
-
-## Automatisierung (CLI und Webservice)
-
-Bericht per Kommandozeile erzeugen, optional nach einem neuen Scan (ab Moodle 5.1 unter `public/local/privacyscanner/cli/`):
+## Command line
 
 ```
+php local/privacyscanner/cli/scan.php --kind=system|course|all
+php local/privacyscanner/cli/scan.php --deep=mod_lti --accept-risk          # PRO
 php local/privacyscanner/cli/report.php --scan --format=json --output=/var/reports/
 php local/privacyscanner/cli/report.php --type=summary --format=pdf --output=/var/reports/
-php local/privacyscanner/cli/report.php --format=md --fail-on=critical   # Exit-Code 2 bei kritischem Gesamtstatus
+php local/privacyscanner/cli/report.php --format=md --fail-on=critical       # exit code 2 if critical
 ```
 
-Formate: json, csv, md, html, doc, docx, odt, pdf, xlsx, ods · Berichtsarten: compact, detailed, findings, summary.
+Formats: json, csv, md, html, doc, docx, odt, pdf, xlsx, ods · Report types: compact, detailed, findings, summary.
+On Moodle 5.1 and later the scripts are below `public/local/privacyscanner/cli/`.
 
-Webservice „Privacy Scanner API“ (REST, standardmäßig deaktiviert): `local_privacyscanner_start_scan`, `local_privacyscanner_get_scans`,
-`local_privacyscanner_get_report` (PDF, DOCX, ODT, XLSX und ODS base64-kodiert). Das Konto braucht die Berechtigung `local/privacyscanner:manage`.
+## Web service
 
-Beispiel: Berichte mehrerer Moodle-Plattformen zentral einsammeln und als Tabelle zusammenfassen:
+The service "Privacy Scanner API" (REST, disabled by default) offers `local_privacyscanner_start_scan`,
+`local_privacyscanner_get_scans` and `local_privacyscanner_get_report` (binary formats base64-encoded). The account
+needs the capability `local/privacyscanner:manage`. The JSON report has a fixed, versioned format
+(`schema`: `local_privacyscanner_report`, `schemaversion`: 1), which makes it easy to collect the results of several
+sites centrally.
 
-```
-#!/bin/sh
-# sites.txt: eine Zeile je Plattform: <Moodle-Adresse> <Token>
-while read -r site token; do
-  name=$(echo "$site" | sed 's~https\?://~~; s~[:/]~_~g')
-  curl -s -d wstoken="$token" -d wsfunction=local_privacyscanner_get_report -d moodlewsrestformat=json \
-       -d format=json -d type=compact "$site/webservice/rest/server.php" | jq -r '.content' > "$name.json"
-done < sites.txt
-echo 'site,score,status,findings,critical' > overview.csv
-jq -r '[.site, .scan.score, .scan.overallstatus, .scan.findings, .scan.criticalcomponents] | @csv' *.json >> overview.csv
-```
+## Privacy
 
-Der JSON-Bericht hat ein festes, versioniertes Format (`schema`: `local_privacyscanner_report`, `schemaversion`: 1).
+* The plugin sends **no data** to the vendor or to third parties. It makes no outgoing connections; the PRO licence is
+  checked offline.
+* It stores scan results, manual ratings, comments, export jobs and (optional) feedback verdicts. The user ids
+  stored with them are declared in the Privacy API and are exported and deleted with Moodle's privacy tools.
+* Optional feedback: administrators can rate findings ("correct", "too strict", "too mild") and download a feedback
+  file. The file contains no names, course content or data of individual people and not the address of the site; it
+  is signed with a key pair created on the site so that the vendor can verify its origin. The plugin never uploads
+  it – submitting it is a manual, voluntary step described on the plugin page.
 
-## Tests
+## Testing
 
-Automatisierte Tests (PHPUnit) liegen in `tests/`: Risikogewichte und Score, Nutzungserkennung von Adressen,
-Bewertung eines Test-Plugins mit typischen Datenflüssen (`tests/fixtures/trackerplugin`, wird nur gelesen, nie
-ausgeführt), Website-Konfiguration, Decoder, manuelle Bewertungen, Kurs-Scan, Tiefenscan (Rollen-Simulation ohne
-Datenbankänderung), Reichweite und Score je Person, Rollen- und Zugriffsprüfungen, Hintergrund-Exporte,
-API/Webservice, Datenschutz-Provider, Hinweis-Bestätigung und Lizenzprüfung.
+Automated tests: `vendor/bin/phpunit --testsuite local_privacyscanner_testsuite` (106 tests). The code passes the
+Moodle code checker (`moodle-extra` standard) without errors or warnings, and ESLint/Stylelint via Moodle's Grunt.
 
-```
-php admin/tool/phpunit/cli/init.php
-vendor/bin/phpunit --testsuite local_privacyscanner_testsuite
-```
+Tested with PHP 8.3 on Moodle 4.5, 5.0, 5.1 and 5.2 with PostgreSQL 16 and on Moodle 4.5 and 5.1 with MariaDB 10.11,
+plus Moodle 5.3.2 on MariaDB 10.11 (database version check relaxed in the test copy only). The score model was
+calibrated with copies of 97 real, pseudonymised production databases and a synthetic platform with 3,000 courses
+and 15,000 people. Not tested yet: MySQL, Microsoft SQL Server, PHP 8.1, 8.2 and 8.4.
 
-Getestet mit PHP 8.3: Moodle 4.5.17, 5.0.12, 5.1.10 und 5.2.6 mit PostgreSQL 16 sowie Moodle 4.5.17 und 5.1.10 mit
-MariaDB 10.11 (Installation, Scans, alle Berichtsformate, Kommandozeile, Tiefenscan mit Vergleich der Zeilenzahlen
-aller Tabellen); PHPUnit auf 4.5 (PostgreSQL und MariaDB), 5.0 und 5.1 (PostgreSQL). Lasttest mit einer
-synthetischen Plattform (3.000 Kurse, 15.000 Personen, 45.000 Kurszugriffe): systemweiter Scan 5 s, kursweiter Scan
-1,5 s, ausführlicher PDF-Bericht aller Kurse 43 s bei 222 MB Speicher. Moodle 5.3 verlangt PostgreSQL 17,
-MariaDB 11.4 oder MySQL 8.4 und wurde nur statisch gegen den Quellcode geprüft. Nicht getestet: MySQL, MS SQL Server,
-PHP 8.1/8.2/8.4.
+## Support and feedback
+
+* Plugin page: https://marketplace.moodle.com/plugins/local_privacyscanner
+* Issues: please use the issue tracker linked on the plugin page.
+* Contact: info@andreas-koch.de
+
+## Licence
+
+Copyright 2026 Andreas Koch. This program is free software: you can redistribute it and/or modify it under the terms
+of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version. See `COPYING.txt`.
