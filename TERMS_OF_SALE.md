@@ -27,6 +27,8 @@ activity. We may refuse or cancel orders from consumers and refund the price. Ma
 2.3 Conflicting or supplementary terms and conditions of the Customer (including purchasing conditions of public
 bodies) do not apply, even if we do not expressly object to them or deliver without reservation.
 
+2.4 Until further notice, licences are sold only to customers established in Germany or outside the European Union. Orders from customers established in other EU member states will be cancelled and refunded.
+
 ## 3. Subject matter
 
 3.1 The plugin itself is free software licensed under the GNU General Public License v3 or later (GPL). These Terms
