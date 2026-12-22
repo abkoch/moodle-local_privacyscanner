@@ -1,6 +1,6 @@
 # Terms of Sale – Privacy Scanner PRO
 
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 
 These Terms of Sale apply to every purchase of a licence for the PRO features of the Moodle plugin "Privacy Scanner"
 (`local_privacyscanner`), whether through Moodle Marketplace or directly from the Seller.
