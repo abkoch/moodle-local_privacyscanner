@@ -1,9 +1,9 @@
 # Terms of Sale – Privacy Scanner PRO
 
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 
 These Terms of Sale apply to every purchase of a licence for the PRO features of the Moodle plugin "Privacy Scanner"
-(`local_privacyscanner`), whether through Moodle Marketplace or directly from the Seller.
+(`local_privacyscanner`) through Moodle Marketplace.
 
 ## 1. Seller
 
@@ -15,6 +15,9 @@ E-mail: info@andreas-koch.de
 
 ("Seller", "we")
 
+Moodle Marketplace is operated by Moodle Pty Ltd, which is not a party to the contract. The Seller is the sole
+supplier and merchant of record of the licence and issues all invoices. Payments are processed by Stripe.
+
 ## 2. Customers – business customers only
 
 2.1 Licences are offered and sold **exclusively to entrepreneurs** within the meaning of section 14 of the German Civil
@@ -22,7 +25,8 @@ Code (BGB), to legal entities under public law (such as schools, universities an
 funds under public law ("Customer"). Licences are **not offered to consumers**.
 
 2.2 By placing an order, the Customer confirms that it acts in the exercise of its commercial, professional or public
-activity. We may refuse or cancel orders from consumers and refund the price in accordance with section 7.3. Mandatory consumer rights remain unaffected.
+activity. We may refuse or cancel orders from consumers and refund the price in accordance with section 7.3.
+Mandatory consumer rights remain unaffected.
 
 2.3 Conflicting or supplementary terms and conditions of the Customer (including purchasing conditions of public
 bodies) do not apply, even if we do not expressly object to them or deliver without reservation.
@@ -46,12 +50,14 @@ legal advice, customisation, availability guarantees and any specific result.
 
 ## 4. Order, delivery and activation
 
-4.1 The contract is concluded when the payment has been completed through Moodle Marketplace or, for direct sales,
-when we confirm the order in writing (e-mail is sufficient).
+4.1 The contract is concluded when the payment has been completed through Moodle Marketplace. For purchases on
+invoice, the key is issued after the invoice has been paid in full.
 
-4.2 To issue the key we need the host name(s) of the Moodle site(s) or the binding value from the plugin's feedback
-file. The Customer is responsible for providing correct information. The key is delivered by e-mail, as a rule within
-five business days after receipt of payment and of the required information.
+4.2 The key is issued for the host name entered at checkout (field "Moodle site URL"). Further host names included
+in the purchased option (for example test or staging copies), or the binding value from the plugin's feedback file
+instead of host names, are sent to us by e-mail. The Customer is responsible for providing correct information. The
+key is delivered by e-mail, as a rule within five business days after receipt of payment and of the required
+information.
 
 4.3 The Licence period starts on the day the key is issued. A key issued for wrong host names supplied by the Customer
 is replaced once free of charge within the first 30 days; further replacements are at our discretion.
@@ -62,21 +68,40 @@ is replaced once free of charge within the first 30 days; further replacements a
 Test and staging copies are covered only if their host names are included in the key.
 
 5.2 The Customer must not publish, share, sell or otherwise make the key available to third parties, and must not
-circumvent, remove or manipulate the licence check. In case of a breach we may revoke the key without refund; further
-claims remain unaffected.
+circumvent, remove or manipulate the licence check.
 
-5.3 After the Licence expires, the PRO features are deactivated. The free features of the plugin and the results of
-earlier scans remain available.
+5.3 We may revoke a key and terminate the Licence at any time for good cause. Good cause exists in particular if
+(a) the key is published, shared, sold or used for host names not covered by it, (b) the licence check is
+circumvented or manipulated, (c) there is reasonable suspicion of fraud, of the use of stolen payment data or of
+another misuse, (d) the payment is charged back or otherwise reversed (section 7.5), or (e) we are obliged to do so
+by law, a court or an authority (for example under sanctions law). In the cases (a) to (d) we may revoke the key
+without prior notice or warning, as a warning would defeat the purpose of the revocation; in all other cases we will
+inform the Customer before revoking where this is reasonable.
 
-## 6. Prices, payment, term
+5.4 If the key is revoked for a reason for which the Customer is responsible, the price is not refunded and further
+claims remain unaffected. If it is revoked under 5.3 (e) or for another reason for which the Customer is not
+responsible, we refund the part of the price that corresponds to the remaining Licence period.
 
-6.1 The prices shown at the time of the order apply. Payment is processed by Moodle Marketplace and its payment
-provider, or by invoice where offered. Statutory taxes are charged as shown at checkout.
+5.5 The right to use the PRO features ends when the revocation is declared (e-mail is sufficient). The plugin checks
+keys offline; a revocation may therefore only take technical effect with a later version of the plugin.
 
-6.2 Each Licence runs for the fixed period purchased and **ends automatically**. There is no automatic renewal and
+5.6 After the Licence expires or is revoked, the PRO features are deactivated. The free features of the plugin and
+the results of earlier scans remain available.
+
+
+## 6. Prices, payment, invoices, term
+
+6.1 The prices shown at the time of the order apply. Payment is processed through Moodle Marketplace by Stripe, by
+card or – where offered – on invoice. As a small business under section 19 of the German VAT Act (UStG), the Seller
+does not charge VAT; the prices shown are final amounts. If this status changes, statutory taxes are charged as shown
+at checkout.
+
+6.2 Invoices are issued electronically (PDF) through Stripe. The Customer agrees to receive invoices electronically.
+
+6.3 Each Licence runs for the fixed period purchased and **ends automatically**. There is no automatic renewal and
 no termination is required. A renewal requires a new order.
 
-## 7. No refunds
+## 7. No refunds, fees and payment reversals
 
 7.1 As the key is a digital item that is delivered individually and cannot be returned, **all sales are final**.
 Payments are not refunded, in particular not for unused Licence periods, for features the Customer does not need, for
@@ -84,11 +109,21 @@ incompatibility with the Customer's environment or for a change of plans.
 
 7.2 Mandatory statutory rights and section 9 remain unaffected.
 
-7.3 Where we refund a payment in whole or in part – in particular when we cancel an order under section 2.2 or 2.4, or as a
-voluntary goodwill gesture – we may deduct the payment processing, transaction and platform fees charged by the
-payment provider (Stripe) and Moodle Marketplace for the original payment and for the refund, insofar as these fees
-are not refunded to us. We will state the deducted amount on request. This deduction does not apply where the refund
-is due to a breach of contract on our part (section 9.3) or where mandatory law requires a full refund.
+7.3 Where we refund a payment in whole or in part – in particular when we cancel an order under section 2.2 or 2.4,
+or as a voluntary goodwill gesture – we may deduct the payment processing, transaction and platform fees charged by
+the payment provider (Stripe) and Moodle Marketplace for the original payment and for the refund, insofar as these
+fees are not refunded to us. Under the Moodle Marketplace provider terms, the Marketplace transaction fee is generally
+not refunded to us. We will state the deducted amount on request. This deduction does not apply where the refund is
+due to a breach of contract on our part (section 9.3) or where mandatory law requires a full refund.
+
+7.4 Before initiating a chargeback or any other reversal of a payment through its bank or card issuer, the Customer
+must contact us at info@andreas-koch.de and give us the opportunity to resolve the matter.
+
+7.5 If a payment is charged back or otherwise reversed and the reversal is not caused by a breach of contract on our
+part, (a) the key is revoked and the Licence ends (section 5.3), and (b) we may subsequently invoice the Customer for the fees
+actually incurred as a result, namely the Stripe fees, the Moodle Marketplace transaction fee and any dispute or
+chargeback fees, as well as the original price where the reversal was unjustified. The Customer may prove that lower
+or no costs were incurred. Further claims remain unaffected.
 
 ## 8. No support obligation
 
@@ -149,10 +184,12 @@ the Customer, unless the Customer is not responsible for the breach.
 
 ## 13. Data protection
 
-We process the personal data necessary for the sale (such as name, organisation, e-mail address, billing data and
-host names) to perform the contract and to meet legal obligations (Art. 6(1)(b) and (c) GDPR). Payment data is
-processed by the Marketplace and its payment provider under their own privacy policies. The plugin itself does not
-transmit data to us. Details: [URL of your privacy policy].
+We process the personal data necessary for the sale (such as name, organisation, e-mail address, billing data,
+host names and the issued key) to perform the contract, to manage licences, to prevent misuse and to meet legal
+obligations, in particular for invoicing and statutory retention (Art. 6(1)(b), (c) and (f) GDPR). For these purposes
+we store and process the data on our own systems and with the service providers named in the Privacy Policy. Payment
+data is processed by Stripe under its own privacy policy. The plugin itself does not transmit data to us. Details:
+[Privacy Policy](https://github.com/abkoch/moodle-local_privacyscanner/blob/meta/PRIVACY_POLICY.md).
 
 ## 14. Changes to these Terms
 
