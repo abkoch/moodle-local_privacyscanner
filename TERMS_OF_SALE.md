@@ -1,6 +1,6 @@
 # Terms of Sale – Privacy Scanner PRO
 
-Last updated: 22 December 2026
+Last updated: 21 December 2026
 
 These Terms of Sale apply to every purchase of a licence for the PRO features of the Moodle plugin "Privacy Scanner"
 (`local_privacyscanner`), whether through Moodle Marketplace or directly from the Seller.
@@ -8,10 +8,11 @@ These Terms of Sale apply to every purchase of a licence for the PRO features of
 ## 1. Seller
 
 Andreas Koch
-Berliner Str. 14/4
-72108 Rottenburg am Neckar
+[Street and number]
+[Postcode] [City]
 Germany
 E-mail: info@andreas-koch.de
+[VAT ID, if any]
 
 ("Seller", "we")
 
@@ -22,12 +23,14 @@ Code (BGB), to legal entities under public law (such as schools, universities an
 funds under public law ("Customer"). Licences are **not offered to consumers**.
 
 2.2 By placing an order, the Customer confirms that it acts in the exercise of its commercial, professional or public
-activity. We may refuse or cancel orders from consumers and refund the price. Mandatory consumer rights remain unaffected.
+activity. We may refuse or cancel orders from consumers and refund the price in accordance with section 7.3. Mandatory consumer rights remain unaffected.
 
 2.3 Conflicting or supplementary terms and conditions of the Customer (including purchasing conditions of public
 bodies) do not apply, even if we do not expressly object to them or deliver without reservation.
 
-2.4 Until further notice, licences are sold only to customers established in Germany or outside the European Union. Orders from customers established in other EU member states will be cancelled and refunded.
+2.4 Until further notice, licences are sold only to customers established in Germany or outside the European Union.
+Orders from customers established in other EU member states will be cancelled and refunded in accordance with
+section 7.3.
 
 ## 3. Subject matter
 
@@ -81,6 +84,12 @@ Payments are not refunded, in particular not for unused Licence periods, for fea
 incompatibility with the Customer's environment or for a change of plans.
 
 7.2 Mandatory statutory rights and section 9 remain unaffected.
+
+7.3 Where we refund a payment in whole or in part – in particular when we cancel an order under section 2.2 or 2.4, or as a
+voluntary goodwill gesture – we may deduct the payment processing, transaction and platform fees charged by the
+payment provider (Stripe) and Moodle Marketplace for the original payment and for the refund, insofar as these fees
+are not refunded to us. We will state the deducted amount on request. This deduction does not apply where the refund
+is due to a breach of contract on our part (section 9.3) or where mandatory law requires a full refund.
 
 ## 8. No support obligation
 
@@ -144,7 +153,7 @@ the Customer, unless the Customer is not responsible for the breach.
 We process the personal data necessary for the sale (such as name, organisation, e-mail address, billing data and
 host names) to perform the contract and to meet legal obligations (Art. 6(1)(b) and (c) GDPR). Payment data is
 processed by the Marketplace and its payment provider under their own privacy policies. The plugin itself does not
-transmit data to us. Details: https://github.com/abkoch/moodle-local_privacyscanner/blob/meta/PRIVACY_POLICY.md
+transmit data to us. Details: [URL of your privacy policy].
 
 ## 14. Changes to these Terms
 
