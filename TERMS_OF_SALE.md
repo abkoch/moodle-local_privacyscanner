@@ -8,11 +8,10 @@ These Terms of Sale apply to every purchase of a licence for the PRO features of
 ## 1. Seller
 
 Andreas Koch
-[Street and number]
-[Postcode] [City]
+Berliner Str. 14/4
+72108 Rottenburg am Neckar
 Germany
 E-mail: info@andreas-koch.de
-[VAT ID, if any]
 
 ("Seller", "we")
 
